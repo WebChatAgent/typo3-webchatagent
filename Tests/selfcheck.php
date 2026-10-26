@@ -5,7 +5,9 @@ declare(strict_types=1);
 // Plain-PHP self-check (no TYPO3 needed): php Tests/selfcheck.php
 
 require __DIR__ . '/../Classes/WidgetSettings.php';
+require __DIR__ . '/../Classes/ConnectLink.php';
 
+use WebChatAgent\WebChatAgent\ConnectLink;
 use WebChatAgent\WebChatAgent\WidgetSettings;
 
 function check(bool $condition, string $message): void
@@ -80,5 +82,15 @@ WidgetSettings::fromSiteConfiguration([])->injectInto($page, true, function () u
 });
 check(!$called, 'context data is only computed for pages with a chat element');
 check(WidgetSettings::fromSiteConfiguration(['webchatagent_base_url' => 'http://localhost:3000/'])->origin() === 'http://localhost:3000', 'origin keeps the port');
+
+$connect = ConnectLink::url('de', ['site' => 'https://www.kunde.de/', 'return' => 'https://admin.kunde.de/x?to=y', 'state' => 'abc', 'name' => 'Bäckerei & Co', 'hosts' => '']);
+check(strpos($connect, 'https://webchatagent.com/de/connect/typo3?site=https%3A%2F%2Fwww.kunde.de%2F&return=https%3A%2F%2Fadmin.kunde.de%2Fx%3Fto%3Dy&state=abc&name=B%C3%A4ckerei%20%26%20Co&utm_source=typo3') === 0, 'connect link carries the encoded parameters');
+check(strpos($connect, 'hosts=') === false, 'empty parameters are left out');
+check(strpos(ConnectLink::url('default', ['site' => 'x']), 'https://webchatagent.com/connect/typo3?') === 0, 'unknown backend language has no prefix');
+check(strpos(ConnectLink::url('pt_BR', ['site' => 'x']), 'https://webchatagent.com/connect/typo3?') === 0, 'unsupported app language has no prefix');
+check(ConnectLink::hosts(['https://www.kunde.de/', 'https://kunde.fr/', 'https://kunde.fr/en/', '/relative/']) === 'www.kunde.de,kunde.fr', 'language hosts without duplicates and relative bases');
+check(ConnectLink::states(null) === [] && ConnectLink::states(['main' => 'abc']) === ['main' => 'abc'], 'session states default to empty');
+check(ConnectLink::language('de_DE.UTF-8') === 'de' && ConnectLink::language('en-US') === 'en' && ConnectLink::language('') === '', 'language from locale');
+check(preg_match('/^[0-9a-f]{32}$/', ConnectLink::newState()) === 1, 'state matches the app pattern');
 
 echo 'selfcheck ok' . PHP_EOL;

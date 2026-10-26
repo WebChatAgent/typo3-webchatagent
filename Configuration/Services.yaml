@@ -7,9 +7,12 @@ services:
   WebChatAgent\WebChatAgent\:
     resource: '../Classes/*'
     # FormEngine nodes get constructor arguments from the node factory in TYPO3 10/11
-    exclude: '../Classes/{WidgetSettings.php,Event,Form}'
+    exclude: '../Classes/{WidgetSettings.php,ConnectLink.php,Event,Form}'
 
   WebChatAgent\WebChatAgent\Middleware\WidgetInjector:
+    public: true
+
+  WebChatAgent\WebChatAgent\Controller\ConnectController:
     public: true
 
   # The event exists from TYPO3 12 on; older versions never dispatch it.

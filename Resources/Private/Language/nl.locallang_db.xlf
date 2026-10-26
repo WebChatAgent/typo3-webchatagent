@@ -8,8 +8,8 @@
 				<target>Chatbot van WebChatAgent</target>
 			</trans-unit>
 			<trans-unit id="info.notConnected" approved="yes">
-				<source>Create your chatbot for free at webchatagent.com, let it learn your website and copy its ID into the field below. Free plan available, higher limits and more features with a paid plan.</source>
-				<target>Maak je chatbot gratis aan op webchatagent.com, laat hem je website leren en kopieer zijn ID in het veld hieronder. Gratis abonnement beschikbaar, hogere limieten en meer functies met een betaald abonnement.</target>
+				<source>Connect this site with one click: log in or create a free account, and your chatbot learns this website by itself and goes live.</source>
+				<target>Koppel deze site met één klik: log in of maak een gratis account aan, en je chatbot leert deze website vanzelf en gaat live.</target>
 			</trans-unit>
 			<trans-unit id="info.connected" approved="yes">
 				<source>Design, texts and knowledge of your chatbot are managed in the WebChatAgent dashboard. Changes show up on the website right away.</source>
@@ -26,6 +26,42 @@
 			<trans-unit id="info.guide" approved="yes">
 				<source>Setup guide</source>
 				<target>Installatiehandleiding</target>
+			</trans-unit>
+			<trans-unit id="info.connect" approved="yes">
+				<source>Connect with WebChatAgent</source>
+				<target>Koppelen met WebChatAgent</target>
+			</trans-unit>
+			<trans-unit id="info.freePlan" approved="yes">
+				<source>Free plan, no credit card needed.</source>
+				<target>Gratis abonnement, geen creditcard nodig.</target>
+			</trans-unit>
+			<trans-unit id="info.saveFirst" approved="yes">
+				<source>Save your changes in this form first.</source>
+				<target>Sla eerst je wijzigingen in dit formulier op.</target>
+			</trans-unit>
+			<trans-unit id="connect.success" approved="yes">
+				<source>Your chatbot is connected and live on this site.</source>
+				<target>Je chatbot is gekoppeld en staat live op deze site.</target>
+			</trans-unit>
+			<trans-unit id="connect.reading" approved="yes">
+				<source>It is reading your website right now. The first answers work after a few seconds, everything else follows in the background.</source>
+				<target>Hij leest nu je website. De eerste antwoorden werken na een paar seconden, de rest volgt op de achtergrond.</target>
+			</trans-unit>
+			<trans-unit id="connect.gitHint" approved="yes">
+				<source>The chatbot ID is stored in %s. If you deploy your site with Git, commit this file.</source>
+				<target>De chatbot-ID staat in %s. Lever je je site uit met Git, commit dan dit bestand.</target>
+			</trans-unit>
+			<trans-unit id="connect.failed" approved="yes">
+				<source>The connection did not work. Please click “Connect with WebChatAgent” in the Chat tab again.</source>
+				<target>Het koppelen is niet gelukt. Klik op het tabblad Chat nog een keer op “Koppelen met WebChatAgent”.</target>
+			</trans-unit>
+			<trans-unit id="connect.noAdmin" approved="yes">
+				<source>Only administrators can connect a site with WebChatAgent.</source>
+				<target>Alleen beheerders kunnen een site koppelen met WebChatAgent.</target>
+			</trans-unit>
+			<trans-unit id="connect.writeFailed" approved="yes">
+				<source>The chatbot ID could not be saved in the site configuration. Please try again or enter it in the Chat tab by hand.</source>
+				<target>De chatbot-ID kon niet in de siteconfiguratie worden opgeslagen. Probeer het opnieuw of vul hem op het tabblad Chat met de hand in.</target>
 			</trans-unit>
 			<trans-unit id="tab.chat" approved="yes">
 				<source>Chat</source>

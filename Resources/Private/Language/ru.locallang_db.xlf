@@ -8,8 +8,8 @@
 				<target>Чат-бот от WebChatAgent</target>
 			</trans-unit>
 			<trans-unit id="info.notConnected" approved="yes">
-				<source>Create your chatbot for free at webchatagent.com, let it learn your website and copy its ID into the field below. Free plan available, higher limits and more features with a paid plan.</source>
-				<target>Создайте чат-бота бесплатно на webchatagent.com, обучите его на материалах вашего сайта и скопируйте его ID в поле ниже. Есть бесплатный тариф; более высокие лимиты и дополнительные функции доступны на платном тарифе.</target>
+				<source>Connect this site with one click: log in or create a free account, and your chatbot learns this website by itself and goes live.</source>
+				<target>Подключите этот сайт одним кликом: войдите или создайте бесплатный аккаунт, и чат-бот сам изучит сайт и заработает.</target>
 			</trans-unit>
 			<trans-unit id="info.connected" approved="yes">
 				<source>Design, texts and knowledge of your chatbot are managed in the WebChatAgent dashboard. Changes show up on the website right away.</source>
@@ -26,6 +26,42 @@
 			<trans-unit id="info.guide" approved="yes">
 				<source>Setup guide</source>
 				<target>Инструкция по настройке</target>
+			</trans-unit>
+			<trans-unit id="info.connect" approved="yes">
+				<source>Connect with WebChatAgent</source>
+				<target>Подключить WebChatAgent</target>
+			</trans-unit>
+			<trans-unit id="info.freePlan" approved="yes">
+				<source>Free plan, no credit card needed.</source>
+				<target>Бесплатный тариф, банковская карта не нужна.</target>
+			</trans-unit>
+			<trans-unit id="info.saveFirst" approved="yes">
+				<source>Save your changes in this form first.</source>
+				<target>Сначала сохраните изменения в этой форме.</target>
+			</trans-unit>
+			<trans-unit id="connect.success" approved="yes">
+				<source>Your chatbot is connected and live on this site.</source>
+				<target>Ваш чат-бот подключён и работает на этом сайте.</target>
+			</trans-unit>
+			<trans-unit id="connect.reading" approved="yes">
+				<source>It is reading your website right now. The first answers work after a few seconds, everything else follows in the background.</source>
+				<target>Сейчас он изучает ваш сайт. Первые ответы работают уже через несколько секунд, остальное догружается в фоне.</target>
+			</trans-unit>
+			<trans-unit id="connect.gitHint" approved="yes">
+				<source>The chatbot ID is stored in %s. If you deploy your site with Git, commit this file.</source>
+				<target>ID чат-бота сохранён в %s. Если вы выкладываете сайт через Git, закоммитьте этот файл.</target>
+			</trans-unit>
+			<trans-unit id="connect.failed" approved="yes">
+				<source>The connection did not work. Please click “Connect with WebChatAgent” in the Chat tab again.</source>
+				<target>Подключиться не удалось. Снова нажмите «Подключить WebChatAgent» на вкладке Chat.</target>
+			</trans-unit>
+			<trans-unit id="connect.noAdmin" approved="yes">
+				<source>Only administrators can connect a site with WebChatAgent.</source>
+				<target>Подключать сайт к WebChatAgent могут только администраторы.</target>
+			</trans-unit>
+			<trans-unit id="connect.writeFailed" approved="yes">
+				<source>The chatbot ID could not be saved in the site configuration. Please try again or enter it in the Chat tab by hand.</source>
+				<target>Не удалось сохранить ID чат-бота в конфигурации сайта. Попробуйте ещё раз или введите его вручную на вкладке Chat.</target>
 			</trans-unit>
 			<trans-unit id="tab.chat" approved="yes">
 				<source>Chat</source>

@@ -44,11 +44,15 @@ TYPO3 10.4, 11.5 and 12.4 are end of life. Composer 2.9 and newer refuses to ins
 
 ## Setup
 
-1. Create a free account at [webchatagent.com](https://webchatagent.com/register) and train your chatbot.
-2. In the dashboard open your chatbot, choose **Chatbot actions** and then **Copy chatbot ID**.
-3. In TYPO3 go to **Site Management > Sites**, edit your site and open the **Chat** tab. Paste the ID and save.
+1. In TYPO3 go to **Site Management > Sites**, edit your site and open the **Chat** tab.
+2. Click **Connect with WebChatAgent**, log in or create a free account and confirm the site. A new chatbot reads the site by itself, or pick one you already have.
+3. You land back in the site settings with the chatbot ID filled in.
 
-The chat button now shows on every page of that site. The **Chat** tab also links straight to your chatbot in the dashboard (hidden when a white-label server address is set).
+The chat button now shows on every page of that site. The ID is stored in `config/sites/<site>/config.yaml`: if you deploy with Git, commit that file.
+
+Prefer to do it by hand? Create the chatbot at [webchatagent.com](https://webchatagent.com/register), open it in the dashboard, choose **Chatbot actions** and then **Copy chatbot ID**, and paste the ID into the **Chat** tab.
+
+Only administrators can use the connect button (the Sites module is admin-only). After updating the extension, flush the caches (`typo3 cache:flush`) so TYPO3 knows its new backend route. The **Chat** tab also links straight to your chatbot in the dashboard (hidden when a white-label server address is set).
 
 To hide it on certain pages, open the page properties, tab **Chat**, and switch on "Hide the chat button on this page and all subpages".
 
