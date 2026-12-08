@@ -16,6 +16,7 @@ use WebChatAgent\WebChatAgent\WidgetSettings;
  *
  * Reads the server address per site, so white-label servers work without manual csp.yaml entries.
  * The widget renders <style> elements in its shadow DOM, hence 'unsafe-inline' for style-src.
+ * A font picked for the chat is served by the chat server, hence font-src.
  */
 final class ContentSecurityPolicyListener
 {
@@ -35,6 +36,7 @@ final class ContentSecurityPolicyListener
                 ->extend(Directive::ConnectSrc, new UriValue($origin), new UriValue($webSocketOrigin))
                 ->extend(Directive::ImgSrc, new UriValue($origin))
                 ->extend(Directive::MediaSrc, new UriValue($origin))
+                ->extend(Directive::FontSrc, new UriValue($origin))
                 ->extend(Directive::StyleSrc, SourceKeyword::unsafeInline)
         );
     }

@@ -13,7 +13,8 @@ use WebChatAgent\WebChatAgent\ConnectLink;
 use WebChatAgent\WebChatAgent\WidgetSettings;
 
 /**
- * Logo, "Connect with WebChatAgent" button and links at the top of the site's "Chat" tab.
+ * Logo, "Connect with WebChatAgent" button, links and a suggested privacy-policy paragraph
+ * at the top of the site's "Chat" tab.
  *
  * Shown only while the default server is used: with a white-label server address the
  * tab stays brand-neutral. No own constructor, so it works with the node factories of
@@ -53,8 +54,47 @@ final class ChatInfoElement extends AbstractNode
             . '<img src="data:image/svg+xml;base64,' . base64_encode($logo) . '" width="40" height="40" alt="">'
             . '<div><strong>' . htmlspecialchars($this->label('title')) . '</strong>'
             . '<p style="margin:4px 0 10px">' . htmlspecialchars($this->label($chatbotId !== '' ? 'connected' : 'notConnected')) . '</p>'
-            . $buttons . $hint . '</div></div>';
+            . $buttons . $hint . '</div></div>'
+            . $this->privacySection();
         return $result;
+    }
+
+    /**
+     * Suggested paragraph for the site's own privacy policy, in the backend language.
+     * The legal pages it links to exist in German and English only.
+     */
+    private function privacySection(): string
+    {
+        $language = strtolower((string)strtok((string)($GLOBALS['LANG']->lang ?? ''), '_-'));
+        $privacyUrl = WidgetSettings::DEFAULT_BASE_URL . ($language === 'de' ? '/de/datenschutz' : '/privacy-policy');
+        $dpaUrl = WidgetSettings::DEFAULT_BASE_URL . ($language === 'de' ? '/de/customer-avv' : '/customer-avv');
+        $provider = $this->link(WidgetSettings::DEFAULT_BASE_URL, 'WebChatAgent')
+            . ' (Dominik Weber, Jöllenbecker Str. 143, 33613 Bielefeld, Germany)';
+
+        // Texts are escaped before the links are filled in, so a translation never becomes markup.
+        $paragraphs = [
+            sprintf($this->text('privacy.provider'), $provider),
+            $this->text('privacy.data'),
+            $this->text('privacy.model'),
+            $this->text('privacy.transfers'),
+            $this->text('privacy.storage'),
+            $this->text('privacy.legal'),
+            sprintf(
+                $this->text('privacy.more'),
+                $this->link($privacyUrl, $this->label('privacy.privacyLink')),
+                'WebChatAgent',
+                $this->link($dpaUrl, $this->label('privacy.dpaLink'))
+            ),
+        ];
+
+        return '<div style="margin-top:16px">'
+            . '<strong>' . $this->text('privacy.title') . '</strong>'
+            . '<p style="margin:4px 0 8px">' . $this->text('privacy.intro') . '</p>'
+            . '<div style="border:1px solid rgba(128,128,128,.4);border-radius:4px;padding:12px 16px">'
+            . '<h3>' . $this->text('privacy.heading') . '</h3>'
+            . '<p>' . implode('</p><p>', $paragraphs) . '</p></div>'
+            . '<p style="margin:8px 0 0;font-size:12px">' . $this->text('privacy.disclaimer') . '</p>'
+            . '</div>';
     }
 
     /**
@@ -137,5 +177,15 @@ final class ChatInfoElement extends AbstractNode
     private function label(string $key): string
     {
         return (string)$GLOBALS['LANG']->sL(self::LL . $key);
+    }
+
+    private function text(string $key): string
+    {
+        return htmlspecialchars($this->label($key));
+    }
+
+    private function link(string $url, string $label): string
+    {
+        return '<a href="' . htmlspecialchars($url) . '" target="_blank" rel="noopener">' . htmlspecialchars($label) . '</a>';
     }
 }
